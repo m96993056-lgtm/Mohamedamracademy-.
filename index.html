@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Amr Academy</title>
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg2:#121934;
+      --card:rgba(255,255,255,0.08);
+      --stroke:rgba(255,255,255,0.14);
+      --text:#f5f7ff;
+      --muted:#b7c0e0;
+      --brand:#5b8cff;
+      --brand2:#7a5cff;
+      --accent:#20d9a7;
+      --shadow:0 20px 50px rgba(0,0,0,.25);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(91,140,255,.25), transparent 28%),
+        radial-gradient(circle at top left, rgba(122,92,255,.18), transparent 22%),
+        linear-gradient(180deg, var(--bg), #0f1630 45%, #0b1020 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    .container{width:min(1180px, calc(100% - 32px)); margin:auto}
+    .glass{
+      background:var(--card);
+      backdrop-filter: blur(18px);
+      border:1px solid var(--stroke);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+    }
+
+    section{padding:24px 0}
+
+    .cards-3, .cards-4{display:grid; gap:18px}
+    .cards-3{grid-template-columns:repeat(3, 1fr)}
+    .cards-4{grid-template-columns:repeat(4, 1fr)}
+
+    .card{padding:22px}
+    .icon{
+      width:52px; height:52px; border-radius:16px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(91,140,255,.22), rgba(32,217,167,.18));
+      margin-bottom:16px;
+    }
+
+    @media (max-width: 900px){
+      .cards-3,.cards-4{grid-template-columns:1fr}
+    }
+
+    /* ===== الفيديو ===== */
+    #playerBox{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.9);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      z-index:9999;
+    }
+
+    #player{
+      width:90%;
+      max-width:900px;
+      height:500px;
+      border:none;
+    }
+
+    .closeBtn{
+      background:red;
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      margin-bottom:10px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== كودك الأصلي بدون أي تغيير ===== -->
+
+<section id="courses">
+  <div class="container">
+    <h2>الكورسات</h2>
+
+    <div class="cards-3">
+
+      <div class="card glass" onclick="openVideo('https://www.youtube.com/embed/zOjov-2OZ0E')">
+        <div class="icon">▶️</div>
+        <h3>مقدمة البرمجة</h3>
+      </div>
+
+      <div class="card glass" onclick="openVideo('https://www.youtube.com/embed/W6NZfCO5SIk')">
+        <div class="icon">▶️</div>
+        <h3>JavaScript</h3>
+      </div>
+
+      <div class="card glass" onclick="openVideo('https://www.youtube.com/embed/pQN-pnXPaVg')">
+        <div class="icon">▶️</div>
+        <h3>HTML & CSS</h3>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="container">
+    <h2>الفيديوهات</h2>
+
+    <div class="cards-3">
+
+      <div class="card glass" onclick="openVideo('https://www.youtube.com/embed/HcOc7P5BMi4')">
+        <div class="icon">▶️</div>
+        <h3>مشروع عملي</h3>
+      </div>
+
+      <div class="card glass" onclick="openVideo('https://www.youtube.com/embed/8mAITcNt710')">
+        <div class="icon">▶️</div>
+        <h3>رياضيات</h3>
+      </div>
+
+      <div class="card glass" onclick="openVideo('https://www.youtube.com/embed/9QKc8G3F2aM')">
+        <div class="icon">▶️</div>
+        <h3>الدوال</h3>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== مشغل الفيديو (إضافة فقط) ===== -->
+<div id="playerBox">
+  <div class="closeBtn" onclick="closeVideo()">إغلاق</div>
+  <iframe id="player" allowfullscreen></iframe>
+</div>
+
+<script>
+function openVideo(link){
+  document.getElementById("playerBox").style.display="flex";
+  document.getElementById("player").src=link;
+}
+
+function closeVideo(){
+  document.getElementById("playerBox").style.display="none";
+  document.getElementById("player").src="";
+}
+</script>
+
+</body>
+</html>
